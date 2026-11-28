@@ -1,43 +1,43 @@
 ## NyashkPre 1.0.15
 
-- Спектр на екрані TONE тепер показує справжній рівень піків. Раніше вузькі піки (чистий тон, гармоніки) малювалися до ~5 dB нижче через згладжування між сусідніми точками, і ще до 1,4 dB губилось, коли тон потрапляв між бінами FFT. Тепер тон показується на своєму рівні з точністю ±0,5 dB.
+- The spectrum on the TONE screen now shows the true level of peaks. Before, narrow peaks (a pure tone, harmonics) were drawn up to ~5 dB too low because of smoothing between neighbouring points, and up to another 1.4 dB was lost when a tone fell between FFT bins. Now a tone is shown at its own level within ±0.5 dB.
 
 ## NyashkPre 1.0.14
 
-- Спектр на екрані TONE тепер плавний: крива між бінами FFT замість прямих відрізків і кутів.
+- The spectrum on the TONE screen is now smooth: a curve between the FFT bins instead of straight segments and corners.
 
 ## NyashkPre 1.0.13
 
-- Більше жодних випадкових тріщань через інші копії плагіна: в аудіопотоці бралося глобальне блокування (лишилося від демо-режиму для скріншотів), спільне для всіх копій. Коли Bitwig обробляв кілька доріжок паралельно, один аудіопотік міг чекати на інший і не встигати. Тепер перевірка без блокувань.
+- No more random crackles caused by other copies of the plugin: the audio thread took a global lock (left over from the screenshot demo mode) shared by all copies. When Bitwig processed several tracks in parallel, one audio thread could wait for another and miss its deadline. The check is now lock-free.
 
 ## NyashkPre 1.0.12
 
-- Кілька копій плагіна в одному проєкті тепер відкриваються миттєво: раніше друге вікно відкривалося до 1,5 с, а закриття будь-якого вікна блокувало DAW до 1 с (вікно чекало, поки закриються всі вікна наших плагінів у процесі, а не лише своє). Через це в Bitwig перше вікно могло на секунду зникати.
+- Several copies of the plugin in one project now open instantly: before, the second window took up to 1.5 s to open, and closing any window blocked the DAW for up to 1 s (a window waited for every window of our plugins in the process to close, not just its own). Because of this the first window in Bitwig could disappear for a second.
 
 ## NyashkPre 1.0.11
 
-- Нові кнопки: клавіша сидить у заглибленні панелі, опукла матова, при ввімкненні світиться зсередини, а світло м'яко лягає на панель навколо (раніше світіння обрізалось прямокутною рамкою).
+- New buttons: the key sits in a recess in the panel, convex and matte; when switched on it glows from inside and the light falls softly on the panel around it (before, the glow was clipped by a rectangular frame).
 
 ## NyashkPre 1.0.10
 
-- Шкали, риски, LED і підписи тепер згладжені (малюються в 4 рази більшими й зменшуються), без кривих країв.
-- Світіння адитивне, як у справжніх LED: м'який ореол і яскраве ядро.
-- Плавні анімації: кнопки загоряються й гаснуть, LED-кільця ковзають за ручкою, обідок навколо ручки плавно проявляється.
-- Оптимізація: оновлення екрана 30 разів на секунду (Opto було 60), анімації не додають зайвих перемальовувань.
+- Scales, ticks, LEDs and labels are now anti-aliased (drawn 4 times larger and scaled down), with no jagged edges.
+- Additive glow, like real LEDs: a soft halo and a bright core.
+- Smooth animations: buttons light up and fade out, the LED rings glide after the knob, the rim around a knob fades in smoothly.
+- Optimisation: the screen refreshes 30 times per second (Opto was 60), and the animations add no extra redraws.
 
 ## NyashkPre 1.0.9
 
-- Деталі дизайну: стрілка ручки починається від краю ковпачка (як справжня гравіровка), бокові стінки металевих ручок ловлять світло, навколо ручки, яку крутиш або на яку наводиш, світиться тонкий обідок, LED-кільця без зайвих рисок на маленьких ручках, мітки пікового рівня на LED-шкалах, більші підписи.
+- Design details: the knob pointer starts at the edge of the cap (like a real engraving), the side walls of the metal knobs catch the light, a thin rim glows around the knob you turn or hover, LED rings without extra ticks on the small knobs, peak-level marks on the LED scales, larger labels.
 
 ## NyashkPre 1.0.8
 
-- Новий дизайн: сучасне аналогове залізо. Корпус, ручки, кнопки й екрани відрендерені як справжні фізичні об'єкти: точені алюмінієві ручки з рифленою стінкою, тіні в три шари, анодований метал з подряпинами, пилом і потертими краями, кнопки з підсвіткою, LED-дуги навколо ручок, скло на екранах.
-- Ручки: тягни вгору / вниз (Shift — точно), колесо миші, подвійний клік — значення за замовчуванням, правий клік — ввести число. Значення показується при наведенні.
+- New design: modern analog hardware. The case, knobs, buttons and screens are rendered as real physical objects: machined aluminium knobs with a knurled wall, three-layer shadows, anodised metal with scratches, dust and worn edges, backlit buttons, LED arcs around the knobs, glass over the screens.
+- Knobs: drag up / down (Shift for fine), mouse wheel, double-click for the default value, right-click to type a number. The value is shown on hover.
 
 ## NyashkPre 1.0.7
 
-- Оверсемплінг тепер рівний до 20 кГц на 44.1 кГц (новий поліфазний half-band фільтр, дзеркала > 100 дБ нижче). Раніше на 44.1 кГц верх був приглушений: −0.6 дБ на 18 кГц і ≈ −5 дБ на 20 кГц.
-- Захист від NaN / inf від хоста: один «битий» семпл більше не ламає плагін назавжди (раніше фільтри залишались у NaN і звук пропадав до перезапуску).
+- Oversampling is now flat up to 20 kHz at 44.1 kHz (a new polyphase half-band filter, images more than 100 dB down). Before, the top end was dulled at 44.1 kHz: −0.6 dB at 18 kHz and ≈ −5 dB at 20 kHz.
+- Protection against NaN / inf from the host: one "broken" sample no longer breaks the plugin for good (before, the filters stayed stuck at NaN and the sound was gone until a restart).
 
 ## NyashkPre 1.0.6
 
