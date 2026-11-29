@@ -153,8 +153,12 @@ impl Plugin for NyashkPre {
         editor::create(self.params.clone(), self.meters.clone())
     }
 
-    fn initialize(&mut self, _l: &AudioIOLayout, config: &BufferConfig, _c: &mut impl InitContext<Self>) -> bool {
+    fn initialize(&mut self, _l: &AudioIOLayout, config: &BufferConfig, c: &mut impl InitContext<Self>) -> bool {
         self.pre = Some(dsp::Pre::new(config.sample_rate));
+        // the 2x oversampler (IIR half-bands) delays the audio by ~3.4 samples through the mids:
+        // reported, so the DAW lines the track up with the others (it used to say 0 - a comb
+        // filter above ~7 kHz against a parallel copy of the same signal)
+        c.set_latency_samples(nyashk_common::dsp::OS2_LATENCY);
         self.meters.fs.store(config.sample_rate.to_bits(), Ordering::Relaxed);
         true
     }

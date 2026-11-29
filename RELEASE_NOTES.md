@@ -1,3 +1,7 @@
+## NyashkPre 1.0.16
+
+- The plugin now reports its latency (3 samples, from the 2x oversampler) to the DAW. It used to report 0: against a parallel copy of the same track (a send, a parallel bus) that made a comb filter above ~7 kHz.
+
 ## NyashkPre 1.0.15
 
 - The spectrum on the TONE screen now shows the true level of peaks. Before, narrow peaks (a pure tone, harmonics) were drawn up to ~5 dB too low because of smoothing between neighbouring points, and up to another 1.4 dB was lost when a tone fell between FFT bins. Now a tone is shown at its own level within ±0.5 dB.

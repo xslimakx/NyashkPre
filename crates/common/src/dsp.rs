@@ -290,6 +290,11 @@ impl Env {
     }
 }
 
+/// Delay of one Os2 pass through the mids, in base-rate samples (the group delay of the two
+/// IIR half-bands is ~3.3-3.5 samples from 300 Hz to 5 kHz): what a plugin that always runs
+/// through it reports to the host.
+pub const OS2_LATENCY: u32 = 3;
+
 /// 2x oversampler for non-linear processing (8th-order Butterworth anti-imaging / anti-aliasing).
 #[derive(Clone)]
 pub struct Os2 {
@@ -332,7 +337,8 @@ impl Os2 {
     pub fn reset(&mut self) {
         *self = Self::new(0.0);
     }
-    /// Run `f` at twice the sample rate (IIR half-band up / down: no added latency to report,
+    /// Run `f` at twice the sample rate (IIR half-band up / down: ~3.4 samples of delay through the
+    /// mids, see OS2_LATENCY;
     /// the magnitude stays flat to within 0.01 dB up to 20 kHz at 44.1 kHz).
     #[inline]
     pub fn process(&mut self, x: f32, mut f: impl FnMut(f32) -> f32) -> f32 {
